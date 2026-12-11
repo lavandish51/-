@@ -24,6 +24,7 @@ jobs:
           gradle-version: 9.8.0
 
       - name: Build mod
+        working-directory: korob-mod
         run: gradle build
 
       - name: Publish jar to Release
@@ -31,4 +32,4 @@ jobs:
         with:
           tag_name: build-${{ github.run_number }}
           name: Жопопердящие короба (сборка ${{ github.run_number }})
-          files: build/libs/korob-*.jar
+          files: korob-mod/build/libs/korob-*.jar
